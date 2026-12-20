@@ -56,8 +56,31 @@ public void rotate(){
      tail=tail.getNext();
 
 }
+public E removeLast(){
+    if (isEmpty())return null;
+    E delete= tail.getData();
+    if (tail==tail.getNext())
+        tail=null;
+    else {
+        Node<E> temp=tail.getNext();
+        while (temp.getNext()!=tail){
+            temp=temp.getNext();
+        }temp.setNext(tail.getNext());
+        tail=temp;
+    }
+    size--;
+    return delete;
+}
+public void display(){
+    if (isEmpty())return;
+    Node<E> temp=tail.getNext();
+    do{
+        System.out.print(temp.getData()+"-->");
+        temp=temp.getNext();
+    }while (temp!=tail.getNext());
+    System.out.println("go first "+temp.getData());
 
-
+}
 class Node<E>{
  private E data;
  private Node<E> next;
